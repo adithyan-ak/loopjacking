@@ -32,9 +32,14 @@ test('social previews reference the existing qualified figure', () => {
   }
 });
 
-test('social descriptions identify the payment as fictional', () => {
+test('page and social metadata describe the attack consistently', () => {
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert.equal(title, 'Loopjacking: When AI Agents Act Beyond Your Approval');
+  assert.equal(meta('property', 'og:title'), title);
+  assert.equal(meta('name', 'twitter:title'), title);
+  const description = meta('name', 'description');
+  assert.match(description, /approval for one action to carry out another/);
   for (const [attribute, key] of [['property', 'og:description'], ['name', 'twitter:description']]) {
-    assert.match(meta(attribute, key), /fictional/);
-    assert.match(meta(attribute, key), /human-approval hijacking/);
+    assert.equal(meta(attribute, key), description);
   }
 });

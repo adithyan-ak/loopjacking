@@ -84,8 +84,8 @@ test('the opening identifies the research context and retains the fictional-exam
   assert.equal(textOf(badge), 'AI AGENT SECURITY');
   const description = pageElements.find(element => element.tag === 'meta'
     && element.attrs.get('name') === 'description')?.attrs.get('content');
-  assert.match(description, /AI-agent workflows/);
-  assert.match(description, /fictional \$20-to-\$20,000 example/);
+  assert.match(description, /AI agents/);
+  assert.match(description, /approval for one action to carry out another/);
   assert.match(textOf(hero), /not a claim of actual losses/i);
   assert.match(textOf(hero), /attacker cannot authorize the transfer/i);
 });
